@@ -8,7 +8,7 @@ Base de dados: projeto Supabase "teteshop" (yrrcovygplprydwwhqkk).
 
 ## Equipa e clientes
 - Clientes: só veem a loja, o carrinho e os seus pedidos. Não veem o painel.
-- Painel da equipa: abrir o endereço da loja seguido de /#painel (guardar nos favoritos) e entrar com email e palavra-passe.
+- Painel da equipa: Perfil > Área da equipa > entrar com email e palavra-passe. Depois aparece o separador "Painel".
 - Administrador: pedidos, pagamentos, produtos, fotos, preços, stock e dados da loja.
 - Atendente: só pedidos (estado, estafeta, cancelar) e confirmar pagamentos.
 - Nova conta: Supabase > Authentication > Users > Add user, depois definir o papel na tabela "admins" (admin ou atendente).
