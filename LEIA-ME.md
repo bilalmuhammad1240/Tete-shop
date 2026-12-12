@@ -4,7 +4,7 @@ Base de dados: projeto Supabase "teteshop" (yrrcovygplprydwwhqkk).
 ## Publicar (Cloudflare Pages)
 1. dash.cloudflare.com > Workers & Pages > Create > Pages > Upload assets.
 2. Dê um nome ao projeto (ex.: teteshop), envie este .zip (ou a pasta extraída) e clique Deploy.
-3. Abra o link no Chrome do Android > menu > "Instalar app".
+3. Abra o link no Chrome (não dentro de outra app) > menu > "Instalar app".
 
 ## Administrador
 A conta de administrador já está ligada. Entrar em Perfil > Painel da loja.
