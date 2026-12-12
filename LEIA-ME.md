@@ -16,8 +16,13 @@ Base de dados: projeto Supabase "teteshop" (yrrcovygplprydwwhqkk).
 ## Pagamento manual (M-Pesa / e-Mola)
 O cliente transfere para o número da loja e indica o nome e o número usados. A equipa confere no telemóvel e marca "Pagamento verificado" no pedido.
 
+## Entrega
+Painel > Dados da loja: taxa de entrega e "entrega grátis a partir de". Cada produto pode ter "Entrega grátis"; um pedido com um produto assim fica sem taxa.
+
+## Contas de clientes (opcionais)
+Telefone + PIN de 4 a 6 números, sem email. Sem conta também se compra. Bloqueio de 30 minutos após 5 PINs errados; a equipa repõe o PIN no Painel > Clientes.
+
 ## Limites do MVP
 - M-Pesa/e-Mola: a loja liga ao cliente; não há cobrança automática.
-- Os clientes veem os seus pedidos só no telemóvel onde os fizeram.
-- Entrega grátis, como no mockup: confirmar antes de lançar.
+- Sem conta, o cliente vê os pedidos só no telemóvel onde os fez.
 - Fotos e preços são de exemplo. Projetos Supabase gratuitos pausam após cerca de 1 semana sem uso.
