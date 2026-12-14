@@ -34,6 +34,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-r
 .st .tx{padding-top:5px}.st .tx b{display:block;font-size:16px}.st .tx span{font-size:13px;color:var(--mut)}.st.todo .tx b{color:var(--mut);font-weight:600}.st.now .tx b{color:var(--o);font-size:17px}.st.fin .tx b{color:var(--g);font-size:17px}.agora{margin-left:8px;font-style:normal;font-weight:800;font-size:11px;letter-spacing:.5px;background:var(--o);color:#fff;border-radius:8px;padding:2px 7px;vertical-align:middle}
 @keyframes pl{50%{box-shadow:0 0 0 12px #f9700010}}@media(prefers-reduced-motion:reduce){.st.now .dot{animation:none}}
 .mk{width:40px;height:40px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 8px #0006}.mk.d{background:var(--g)}.mk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#mapa{isolation:isolate}
+.leg{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:14px}.dt{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px #0004}.dt.e{background:var(--o)}.dt.d{background:var(--g)}.mk.e{animation:pl 1.6s infinite}.tt{font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:#16241b;border:0;border-radius:8px;box-shadow:0 2px 6px #0004;padding:3px 8px}.tt::before{display:none}
 </style></head><body>
 <header></header>
 <main id="m"></main><nav id="n"></nav><div id="tx" role="status"></div>
@@ -118,18 +119,33 @@ const loadLeaflet=()=>window.L?Promise.resolve():new Promise((ok,no)=>{const l=d
 const mkIcon=(c,i)=>L.divIcon({html:`<div class="mk ${c}">${IC[i]}</div>`,className:'',iconSize:[40,40],iconAnchor:[20,20]}),
 ago=t=>{const s=Math.max(0,Math.round((Date.now()-new Date(t))/1e3));return s<60?s+' s':Math.round(s/60)+' min'},
 gmaps=(la,ln)=>`https://www.google.com/maps?q=${la},${ln}`;
-function mapaStop(){clearInterval(mapT);mapT=null;if(map){try{map.remove()}catch(e){}}map=null;mk={}}
-async function mapaInit(tok){const o=orders.find(x=>x.token==tok);if(!o||o.st!=2||!$('mapa'))return;
- const upd=async()=>{if(!$('mapa'))return mapaStop();try{const r=await rpc('onde_esta',{p_token:tok}),inf=$('mapinfo');
-  if(!r.lat){inf.textContent='O estafeta ainda não partilhou a localização. Assim que partilhar, aparece aqui.';return}
-  inf.innerHTML='Atualizado há '+ago(r.atualizado)+' · <a href="'+gmaps(r.lat,r.lng)+'" target="_blank" rel="noopener"><u>Abrir no Google Maps</u></a>';
-  if(!window.L)return;
+let geoC={t:0,la:0,ln:0,nome:''};
+const dist=(a,b,c,d)=>{const R=6371e3,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p,s=Math.sin(x/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(s))},
+fkm=m=>m<950?Math.max(10,Math.round(m/10)*10)+' m':(m/1000).toFixed(1).replace('.',',')+' km';
+async function nomeLugar(la,ln){const n=Date.now();if(geoC.nome&&n-geoC.t<12e4&&dist(la,ln,geoC.la,geoC.ln)<200)return geoC.nome;
+ try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=pt&lat='+la+'&lon='+ln),a=(await r.json()).address||{},nome=[a.road||a.pedestrian||a.footway,a.suburb||a.neighbourhood||a.city_district||a.town||a.city].filter((x,i,v)=>x&&v.indexOf(x)==i).join(', ');geoC={t:n,la,ln,nome};return nome}catch(e){return geoC.nome||''}}
+function mapaReset(){if(map){try{map.remove()}catch(e){}}map=null;mk={}}
+function mapaStop(){clearInterval(mapT);mapT=null;mapaReset()}
+function mapaFit(){if(!map||!mk.e)return;const p=[mk.e.getLatLng()];if(mk.d)p.push(mk.d.getLatLng());p.length>1?map.fitBounds(p,{padding:[60,60],maxZoom:16}):map.setView(p[0],16)}
+const mapHtml=()=>`<div class="card"><b>Onde está o seu pedido</b><div id="mapa" style="height:300px;border-radius:12px;margin:8px 0;background:#e9edea"></div><div class="leg"><span class="dt e"></span><span id="lg1"></span></div><div class="leg"><span class="dt d"></span><span id="lg2"></span></div><p id="mapinfo" class="mut" style="margin:8px 0"></p><button class="btn sm" style="background:#8a948d" onclick="mapaFit()">Centrar mapa</button></div>`;
+async function mapaInit(tok){const o=orders.find(x=>x.token==tok);if(!o||o.st!=2||!$('mapw'))return;
+ const upd=async()=>{if(!$('mapw'))return mapaStop();try{const r=await rpc('onde_esta',{p_token:tok});
+  if(!r.lat){if($('mapa')){mapaReset();$('mapw').innerHTML=''}return}
+  if(!$('mapa'))$('mapw').innerHTML=mapHtml();
+  const nome=await nomeLugar(r.lat,r.lng);if(!$('mapa'))return;
+  const dst=r.dest_lat?dist(r.lat,r.lng,r.dest_lat,r.dest_lng):null;
+  $('lg1').textContent='Estafeta'+(nome?' · perto de '+nome:'');
+  $('lg2').textContent='Destino · '+o.bairro+(r.dest_lat?'':' (localização exata não partilhada)');
+  $('mapinfo').innerHTML='Atualizado há '+ago(r.atualizado)+(dst!=null?' · a '+fkm(dst)+' do destino (em linha reta)':'')+' · <a href="'+gmaps(r.lat,r.lng)+'" target="_blank" rel="noopener"><u>Abrir no Google Maps</u></a>';
+  if(!window.L){$('mapa').style.display='none';return}
   if(!map){map=L.map('mapa').setView([r.lat,r.lng],15);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map)}
-  if(!mk.e)mk.e=L.marker([r.lat,r.lng],{icon:mkIcon('e',2)}).addTo(map);else mk.e.setLatLng([r.lat,r.lng]);
-  const pts=[[r.lat,r.lng]];if(r.dest_lat){pts.push([r.dest_lat,r.dest_lng]);if(!mk.d)mk.d=L.marker([r.dest_lat,r.dest_lng],{icon:mkIcon('d',3)}).addTo(map)}
-  if(mk.n!=pts.length){map.fitBounds(pts,{padding:[50,50],maxZoom:16});mk.n=pts.length}}catch(e){}};
+  const tt=(t)=>({permanent:true,direction:'top',offset:[0,-22],className:'tt'});
+  if(!mk.e)mk.e=L.marker([r.lat,r.lng],{icon:mkIcon('e',2)}).addTo(map).bindTooltip('Estafeta',tt());else mk.e.setLatLng([r.lat,r.lng]);
+  if(r.dest_lat){if(!mk.d)mk.d=L.marker([r.dest_lat,r.dest_lng],{icon:mkIcon('d',3)}).addTo(map).bindTooltip('Destino: '+o.bairro,tt());
+   const ln=[[r.lat,r.lng],[r.dest_lat,r.dest_lng]];if(!mk.l)mk.l=L.polyline(ln,{color:'#f97008',weight:3,dashArray:'6 8'}).addTo(map);else mk.l.setLatLngs(ln)}
+  const n=r.dest_lat?2:1;if(mk.n!=n){mapaFit();mk.n=n}}catch(e){}};
  try{await loadLeaflet()}catch(e){}upd();mapT=setInterval(upd,10000)}
-const mapCard=o=>o.st==2?`<div class="card"><b>Onde está o seu pedido</b><div id="mapa" style="height:260px;border-radius:12px;margin:8px 0;background:#e9edea"></div><div id="mapinfo" class="mut">A procurar o estafeta…</div></div>`:'';
+const mapCard=o=>o.st==2?'<div id="mapw"></div>':'';
 const locBox=()=>`<h2>Localização de entrega</h2><div class="card">${destLoc?`<p style="margin-top:0"><b>Localização guardada ✓</b><br><span class="mut">Precisão aproximada: ${Math.round(destLoc.prec||0)} m. Vai ajudar o estafeta a chegar.</span></p><button class="btn sm" style="background:#8a948d" onclick="destLoc=null;$('lb2').innerHTML=locBox()">Remover</button>`:`<p class="mut" style="margin-top:0">Quer ajudar o estafeta a encontrar a sua casa? Partilhe a localização de onde vai receber. Só é usada para esta entrega e é apagada quando o pedido terminar.</p><button class="btn sm" style="background:#8a948d" onclick="pedirLoc()">Partilhar a minha localização</button>`}<p id="le2" class="mut" role="alert"></p></div>`;
 function pedirLoc(){const e=$('le2');if(!navigator.geolocation){e.textContent='Este telemóvel não permite partilhar a localização.';return}e.textContent='A obter localização…';navigator.geolocation.getCurrentPosition(p=>{destLoc={lat:p.coords.latitude,lng:p.coords.longitude,prec:p.coords.accuracy};$('lb2').innerHTML=locBox()},er=>{e.textContent=er.code==1?'Permissão recusada. Pode continuar sem partilhar.':'Não foi possível obter a localização. Tente de novo ou continue sem partilhar.'},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}
 const rotaBox=o=>{if(o.st>=3)return '';const e=ent[o.id],u=rl[o.id];return `<div class="card" style="background:#f3f8f3;box-shadow:none"><b>Entrega</b>${e&&e.lat?`<div class="mut">Estafeta: atualizado há ${ago(e.atualizado)} · <a href="${gmaps(e.lat,e.lng)}" target="_blank" rel="noopener"><u>ver no mapa</u></a></div>`:'<div class="mut">O estafeta ainda não partilha a localização.</div>'}${o.dest_lat?`<div class="mut">O cliente partilhou a localização: <a href="${gmaps(o.dest_lat,o.dest_lng)}" target="_blank" rel="noopener"><u>ver no mapa</u></a></div>`:''}${u?`<input readonly value="${esc(u)}" onclick="this.select()"><div class="row" style="gap:8px"><button class="btn sm" onclick="navigator.clipboard?.writeText('${esc(u)}').then(()=>toast('Link copiado ✓'))">Copiar link</button><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent('Entrega #'+o.id+': abra este link e toque em Iniciar entrega. '+u)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`:`<button class="btn sm" onclick="linkRota(${o.id})">Gerar link do estafeta</button>`}</div>`};
