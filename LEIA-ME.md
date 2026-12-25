@@ -8,7 +8,7 @@ Base de dados: projeto Supabase "teteshop" (yrrcovygplprydwwhqkk).
 
 ## Equipa e clientes
 - Clientes: só veem a loja, o carrinho e os seus pedidos. Não veem o painel.
-- Painel da equipa: Perfil > Área da equipa > entrar com email e palavra-passe. Depois aparece o separador "Painel".
+- Painel da equipa: abrir o endereço da loja seguido de /#equipa (guardar nos favoritos) e entrar com email e palavra-passe. Não há ligação visível para os clientes. Depois de entrar, aparece o separador "Painel".
 - Administrador: pedidos, pagamentos, produtos, fotos, preços, stock e dados da loja.
 - Atendente: só pedidos (estado, estafeta, cancelar) e confirmar pagamentos.
 - Nova conta: Supabase > Authentication > Users > Add user, depois definir o papel na tabela "admins" (admin ou atendente).
@@ -18,6 +18,11 @@ Base de dados: projeto Supabase "teteshop" (yrrcovygplprydwwhqkk).
 - O estafeta abre o link, toca "Iniciar entrega" (o pedido passa a "A caminho") e a posição é partilhada com o cliente num mapa. "Marcar como entregue" termina e apaga a posição.
 - O cliente pode partilhar a localização de entrega no checkout; é apagada quando o pedido termina.
 - Só funciona com a página do estafeta aberta e o ecrã ligado (limite dos navegadores). Mapa: OpenStreetMap + Leaflet (cdnjs).
+
+## Fotos, vídeo, pesquisa e sugestões
+- Cada produto aceita até 5 fotos (a primeira é a principal) e 1 vídeo (máx. 30 s e 10 MB). As fotos são reduzidas para 800 px (JPEG) ao enviar; o vídeo só descarrega quando o cliente toca em reproduzir. Ficam no Supabase (buckets "fotos" e "videos").
+- Painel > Produtos > lápis > "Fotos e vídeo".
+- A página inicial tem a pesquisa no topo e mostra produtos sugeridos por baixo de cada produto e no carrinho (mesma categoria primeiro, depois os destaques; nunca os esgotados nem os que já estão no carrinho).
 
 ## Opções de produto (tamanho, cor, modelo)
 Painel > Produtos > lápis: até 3 opções por produto (ex.: Tamanho, Cor), com "Modelo pronto" para Roupa, Calçado e Capa de telemóvel. Cada combinação tem stock próprio e, se quiser, preço próprio. Fotos por opção (ex.: uma por cor). Produtos sem opções funcionam como antes. Fotos novas ficam no armazenamento do Supabase (bucket "fotos").
@@ -29,7 +34,7 @@ O cliente transfere para o número da loja e indica o nome e o número usados. A
 Painel > Dados da loja: taxa de entrega e "entrega grátis a partir de". Cada produto pode ter "Entrega grátis"; um pedido com um produto assim fica sem taxa.
 
 ## Contas de clientes
-Número de WhatsApp + PIN de 4 a 6 números, sem email. Sem conta também se compra. O número é o contacto da loja (WhatsApp, chamada ou SMS), com preferência de canal e consentimento para promoções. Alterar o número exige confirmação com o PIN. Bloqueio de 30 minutos após 5 PINs errados; a equipa repõe o PIN em Painel > Clientes. A equipa vê "Contactos para promoções" no Painel.
+Opcionais e discretas: o Perfil de quem não tem conta só mostra "Criar conta" e "Já tenho conta. Entrar". Criar conta pede nome, WhatsApp e PIN (4 a 6 números), sem email. Com conta, o Perfil tem 4 linhas: Meus pedidos, Os meus dados, Partilhar a loja e Sair da conta. "Os meus dados" mostra tudo só para ver, com Editar e "Alterar número de WhatsApp" (pede o PIN). Bloqueio de 30 minutos após 5 PINs errados; a equipa repõe o PIN no Painel > Clientes.
 
 ## Pagamento manual (M-Pesa / e-Mola)
 O cliente transfere para o número da loja e indica o nome e o número usados. A equipa confere no telemóvel e marca "Pagamento verificado" no pedido.
