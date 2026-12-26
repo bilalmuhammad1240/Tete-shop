@@ -26,6 +26,9 @@ Base de dados: projeto Supabase "teteshop" (yrrcovygplprydwwhqkk).
 - "Entrega, pagamento e trocas" (página Saiba mais): taxa, entrega grátis a partir de X, carteiras, texto de trocas e botão de WhatsApp. Os textos de prazo e de trocas são escritos pelo administrador.
 - Para poupar dados móveis: imagens carregadas só quando aparecem, vídeo só ao tocar em reproduzir, e as fotos ficam guardadas no telemóvel depois da primeira vez.
 
+## Avaliações (desligadas por defeito)
+Painel > Dados da loja > lápis > "Mostrar estrelas e avaliações na loja". Desligado, nada aparece e ninguém pode avaliar. Ligado: estrelas e média nos cartões, avaliações na página do produto e, depois da entrega, o cliente avalia cada produto do pedido (1 a 5 estrelas e comentário opcional). Só quem recebeu o produto pode avaliar, uma vez por produto e por pedido; a loja mostra o primeiro nome e a inicial. O administrador esconde ou apaga avaliações em Painel > Avaliações.
+
 ## Fotos, vídeo, pesquisa e sugestões
 - Cada produto aceita até 5 fotos (a primeira é a principal) e 1 vídeo (máx. 30 s e 10 MB). As fotos são reduzidas para 800 px (JPEG) ao enviar; o vídeo só descarrega quando o cliente toca em reproduzir. Ficam no Supabase (buckets "fotos" e "videos").
 - Painel > Produtos > lápis > "Fotos e vídeo".
