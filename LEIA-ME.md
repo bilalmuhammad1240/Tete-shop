@@ -19,6 +19,13 @@ Base de dados: projeto Supabase "teteshop" (yrrcovygplprydwwhqkk).
 - O cliente pode partilhar a localização de entrega no checkout; é apagada quando o pedido termina.
 - Só funciona com a página do estafeta aberta e o ecrã ligado (limite dos navegadores). Mapa: OpenStreetMap + Leaflet (cdnjs).
 
+## Desenho e contexto de Moçambique
+- Cores da marca: verde #08733B e laranja #F47B13, fundo branco.
+- Página inicial: pesquisa, cartão de entrega ("Saiba mais"), categorias com contagem e destaques. Cada cartão tem foto grande, nome, descrição curta, preço, etiqueta "Entrega grátis", coração de favoritos e botão "Adicionar".
+- Pagamento por M-Pesa, e-Mola, mKesh ou na entrega. As carteiras só aparecem se o administrador preencheu o número em Painel > Dados da loja.
+- "Entrega, pagamento e trocas" (página Saiba mais): taxa, entrega grátis a partir de X, carteiras, texto de trocas e botão de WhatsApp. Os textos de prazo e de trocas são escritos pelo administrador.
+- Para poupar dados móveis: imagens carregadas só quando aparecem, vídeo só ao tocar em reproduzir, e as fotos ficam guardadas no telemóvel depois da primeira vez.
+
 ## Fotos, vídeo, pesquisa e sugestões
 - Cada produto aceita até 5 fotos (a primeira é a principal) e 1 vídeo (máx. 30 s e 10 MB). As fotos são reduzidas para 800 px (JPEG) ao enviar; o vídeo só descarrega quando o cliente toca em reproduzir. Ficam no Supabase (buckets "fotos" e "videos").
 - Painel > Produtos > lápis > "Fotos e vídeo".
