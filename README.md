@@ -39,6 +39,8 @@ Telefone de apoio, números M-Pesa, e-Mola e mKesh, nome do titular, taxa de ent
 - **Clientes:** compra sem conta. Conta opcional com WhatsApp e PIN (sem email). Favoritos guardados no telemóvel.
 - **Avaliações:** desligadas por defeito; só quem recebeu o produto pode avaliar.
 - **Alertas:** o painel avisa novos pedidos com som e notificação enquanto estiver aberto.
+- **Stock:** "Últimas unidades" com 3 ou menos; no carrinho, aviso e botão para remover produtos esgotados ou ajustar a quantidade, e a compra só avança sem problemas.
+- **Antes de abrir a loja:** o painel mostra o que ainda falta preencher (telefone, carteiras, prazo, trocas, taxa de entrega, produtos) e desaparece quando estiver tudo pronto.
 
 ## Segurança
 - Os dados ficam no Supabase com regras de acesso por linha (RLS): os clientes só veem os próprios pedidos e só a equipa vê os pedidos todos.
